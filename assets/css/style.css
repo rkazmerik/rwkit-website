@@ -55,6 +55,21 @@ b { font-weight: 700; color: var(--ink); }
 .top-nav a:hover { color: var(--accent-bright); }
 .top-actions { margin-left: auto; display: flex; align-items: center; gap: 12px; }
 
+/* Menu toggle: two bars that cross into an X when the menu is open. Only shown on small screens. */
+.nav-toggle {
+  display: none; position: relative; width: 44px; height: 44px; flex: 0 0 44px;
+  background: none; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; color: var(--ink);
+}
+.nav-toggle:hover { border-color: var(--line-strong); }
+.nav-toggle-bar {
+  position: absolute; left: 12px; width: 18px; height: 2px; background: currentColor; border-radius: 1px;
+  transition: transform 0.2s, top 0.2s;
+}
+.nav-toggle-bar:nth-child(1) { top: 17px; }
+.nav-toggle-bar:nth-child(2) { top: 25px; }
+.nav-open .nav-toggle-bar:nth-child(1) { top: 21px; transform: rotate(45deg); }
+.nav-open .nav-toggle-bar:nth-child(2) { top: 21px; transform: rotate(-45deg); }
+
 /* ---- buttons ---- */
 .cta, .cta-ghost {
   display: inline-flex; align-items: center; justify-content: center;
@@ -224,7 +239,15 @@ main:has(> .band:last-child) + .foot { border-top: 0; }
 }
 @media (max-width: 640px) {
   .top { padding: 14px 16px; gap: 16px; }
-  .top-nav { display: none; }
+  .nav-toggle { display: block; }
+  /* The nav becomes a panel hanging from the sticky header, stacked links full width. */
+  .top-nav {
+    display: none; position: absolute; top: 100%; left: 0; right: 0; margin: 0;
+    flex-direction: column; gap: 0;
+    background: var(--bg); border-bottom: 1px solid var(--line);
+  }
+  .nav-open .top-nav { display: flex; }
+  .top-nav a { font-size: 1.05rem; padding: 16px; border-top: 1px solid var(--line); }
   .brand img { height: 38px; }
   main { padding: 0 16px; }
   .hero { padding-top: 56px; }
