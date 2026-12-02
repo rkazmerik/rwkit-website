@@ -1,11 +1,8 @@
-/* RWKIT Consulting — v4: single lean page; background fades from tan to white as you scroll */
+/* RWKIT Consulting — v5: single lean page on the brand's Canvas cream */
 
 :root {
-  /* --t goes from 0 (top of page) to 1 (bottom); set by main.js. Only the background moves. */
-  --t: 0;
-  --bg-top: #faf8f3;
-  --bg-bottom: #ffffff;
-  --bg: color-mix(in oklab, var(--bg-bottom) calc(var(--t) * 100%), var(--bg-top));
+  --bg: #faf8f3;              /* Canvas */
+  --bg-top: #faf8f3;          /* tinted surface (result callouts); bands re-scope it */
   --panel: #ffffff;
   --ink: #17181c;
   --ink-soft: #5c5d57;
@@ -16,10 +13,6 @@
   --line: #ddd5c2;
   --line-strong: #17181c;
   color-scheme: light;
-}
-/* Browsers without color-mix() keep the tan background throughout. */
-@supports not (color: color-mix(in oklab, red 50%, blue)) {
-  :root { --bg: #faf8f3; }
 }
 .logo-dark { display: none; }
 
@@ -41,13 +34,16 @@ svg { display: block; }
 h1, h2, h3, h4 { line-height: 1.15; letter-spacing: -0.01em; }
 b { font-weight: 700; color: var(--ink); }
 
-/* ---- header ---- */
+/* ---- header ----
+   The bar itself runs edge to edge (background and hairline); .top-inner keeps the contents on the column. */
 .top {
   position: sticky; top: 0; z-index: 10;
-  display: flex; align-items: center; gap: 28px;
-  max-width: 1080px; margin: 0 auto; padding: 18px 24px;
   background: var(--bg);
   border-bottom: 1px solid var(--line);
+}
+.top-inner {
+  display: flex; align-items: center; gap: 28px;
+  max-width: 1080px; margin: 0 auto; padding: 18px 24px;
 }
 .brand img { height: 44px; width: auto; }
 .top-nav { display: flex; gap: 22px; margin-left: 12px; }
@@ -238,7 +234,7 @@ main:has(> .band:last-child) + .foot { border-top: 0; }
   .contact-signal { position: static; transform: none; width: 100%; max-width: none; margin-top: 40px; }
 }
 @media (max-width: 640px) {
-  .top { padding: 14px 16px; gap: 16px; }
+  .top-inner { padding: 14px 16px; gap: 16px; }
   .nav-toggle { display: block; }
   /* The nav becomes a panel hanging from the sticky header, stacked links full width. */
   .top-nav {
