@@ -133,6 +133,9 @@ main { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
    when the page ends on one. */
 .section:has(+ .band) { border-bottom: 0; }
 main:has(> .band:last-child) + .foot { border-top: 0; }
+/* Paper: the Panel white as a ground. The hero sits on it so it reads apart from the Canvas header above
+   and the Services section below; everything else keeps the light-theme tokens. */
+.band-paper { --band-bg: #ffffff; }
 /* Night shift: the RWKIT dark theme. The accent lightens, so labels on an accent fill switch to dark ink. */
 .band-dark {
   --band-bg: #141518;
