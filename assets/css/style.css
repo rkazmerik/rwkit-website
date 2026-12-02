@@ -136,19 +136,21 @@ main:has(> .band:last-child) + .foot { border-top: 0; }
 /* Paper: the Panel white as a ground. The hero sits on it so it reads apart from the Canvas header above
    and the Services section below; everything else keeps the light-theme tokens. */
 .band-paper { --band-bg: #ffffff; }
-/* Night shift: the RWKIT dark theme. The accent lightens, so labels on an accent fill switch to dark ink. */
+/* Night shift: the brand reversed, the way the dark logo is. The ground is the brand Ink, text is Canvas, and
+   the accent stays the brand rust for fills (dashes, borders, the button with its paper label). Only small
+   accent text lifts to a lighter rust at the same hue, enough for contrast on Ink and on a panel. */
 .band-dark {
-  --band-bg: #141518;
-  --panel: #1d1e22;
-  --bg-top: #26272b;          /* panel-2: the tinted result callout */
-  --ink: #ece7dc;
-  --ink-soft: #a9a69c;
-  --ink-faint: #8e8b82;
-  --accent: #e0703f;
-  --accent-bright: #ec8a5c;
-  --accent-ink: #17181c;
-  --line: #34352f;
-  --line-strong: #ece7dc;
+  --band-bg: #17181c;         /* Ink */
+  --panel: #1f2024;
+  --bg-top: #27282c;          /* the tinted result callout */
+  --ink: #faf8f3;             /* Canvas */
+  --ink-soft: #b9b6ac;        /* the dark logo's caption grey */
+  --ink-faint: #8c8c84;       /* Ink Faint */
+  --accent: #c2491f;          /* Accent, unchanged */
+  --accent-bright: #e66337;   /* rust lifted for small text: 5.2:1 on Ink, 4.8:1 on a panel */
+  --accent-ink: #faf8f3;
+  --line: #2e2f34;
+  --line-strong: #faf8f3;
   color-scheme: dark;
 }
 /* Rust: the accent as a ground (accent-bright, 6:1 under paper ink). Paper takes over the accent role, so
